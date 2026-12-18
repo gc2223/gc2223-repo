@@ -1,0 +1,88 @@
+:root {
+  --primary: #0f4c81;
+  --primary-dark: #093256;
+  --accent: #e07a16;
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #5b6778;
+  --border: #dce3ec;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.75;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-sub { display: block; font-size: 12px; color: var(--muted); }
+.brand-title { font-size: 20px; font-weight: 700; color: var(--primary-dark); }
+.header-nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+.header-cta {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hero {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 56px 20px;
+}
+.hero-inner, .section-inner, .doc-container, .subpage-header-inner, footer .footer-inner, footer .footer-legal, footer .copyright {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.section { padding: 48px 20px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.subpage-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 20px;
+}
+.breadcrumb { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.doc-container { padding: 36px 20px 64px; }
+.doc-updated { color: var(--muted); font-size: 14px; }
+.doc-back { margin-top: 32px; }
+footer {
+  background: #111827;
+  color: #d1d5db;
+  padding: 36px 20px;
+  font-size: 14px;
+}
+footer a { color: #e5e7eb; }
+.footer-inner, .footer-legal, .copyright {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}

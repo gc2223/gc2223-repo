@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>満電気工事 | 電気通信設備・一般電気工事</title>
+  <meta name="description" content="満電気工事の公式ウェブサイトです。電気通信設備工事、一般電気工事、無料お見積り・ご相談を受け付けています。">
+  <link rel="canonical" href="https://gc2223.com/">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <a href="/">
+          <span class="brand-sub">電気通信設備・一般電気工事</span>
+          <span class="brand-title">満電気工事</span>
+        </a>
+      </div>
+      <nav class="header-nav">
+        <a href="/#services">事業内容</a>
+        <a href="/#strengths">選ばれる理由</a>
+        <a href="/#overview">事業者概要</a>
+        <a href="/#contact">無料お見積り・ご相談</a>
+      </nav>
+      <a href="/#contact" class="header-cta">無料お見積り・メール相談</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>確かな施工で、暮らしと事業をつなぐ</h1>
+      <p>電気通信設備工事・一般電気工事の設計から施工、メンテナンスまで対応します。</p>
+      <a href="/#contact" class="header-cta">無料お見積り・ご相談はこちら</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="services" class="section">
+      <div class="section-inner">
+        <div class="card">
+          <h2>事業内容</h2>
+          <ul>
+            <li>一般電気工事（照明・分電盤・コンセント増設・改修）</li>
+            <li>電気通信設備工事（LAN配線・ネットワーク機器設置・弱電設備）</li>
+            <li>点検・保守・アフターサポート</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="strengths" class="section">
+      <div class="section-inner">
+        <div class="card">
+          <h2>選ばれる理由</h2>
+          <p>現地調査から施工・引き渡しまで一貫対応し、用途と予算に合わせた分かりやすいご提案を行います。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="section-inner">
+        <div class="card">
+          <h2>事業者概要</h2>
+          <p>事業者名：満電気工事<br>対応エリア：ご相談ください<br>連絡先：17crown2223@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-inner">
+        <div class="card">
+          <h2>無料お見積り・ご相談</h2>
+          <form id="contact-form">
+            <p><label>お名前（必須）<br><input type="text" name="name" required></label></p>
+            <p><label>メールアドレス（必須）<br><input type="email" name="email" required></label></p>
+            <p><label>施工場所・エリア<br><input type="text" name="location"></label></p>
+            <p><label>工事種別<br>
+              <select name="category">
+                <option value="一般電気工事">一般電気工事</option>
+                <option value="電気通信設備工事">電気通信設備工事</option>
+                <option value="点検・その他">点検・その他</option>
+              </select>
+            </label></p>
+            <p><label>ご相談内容（必須）<br><textarea name="message" rows="5" required></textarea></label></p>
+            <button type="submit">送信する</button>
+          </form>
+          <p id="contact-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>満電気工事</strong><br>
+        <span>電気通信設備請負・一般電気工事</span>
+      </div>
+      <div class="footer-links">
+        <a href="/#services">事業内容</a> ·
+        <a href="/#strengths">選ばれる理由</a> ·
+        <a href="/#overview">事業者概要</a> ·
+        <a href="/#contact">無料お見積り・ご相談</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/terms/">利用規約</a>
+    </div>
+    <div class="copyright">
+      <span>&copy; 2026 満電気工事 All Rights Reserved.</span>
+      <a href="/hub" class="portal-link">System Portal</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("contact-status");
+      if (!form) return;
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        status.textContent = "送信中...";
+        const payload = Object.fromEntries(new FormData(form).entries());
+        try {
+          const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || "送信に失敗しました");
+          status.textContent = "お問い合わせを受け付けました。";
+          form.reset();
+        } catch (err) {
+          status.textContent = "送信エラー: " + err.message;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
