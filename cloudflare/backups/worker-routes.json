@@ -1,0 +1,20 @@
+[
+  {
+    "id": "918e64eef72944f6b743b1be30cd6d8a",
+    "pattern": "gc2223.com/health",
+    "script": "antigravity-stateless-mcp",
+    "request_limit_fail_open": false
+  },
+  {
+    "id": "19926762899145268cb506b723c96719",
+    "pattern": "gc2223.com/v1/*",
+    "script": "antigravity-stateless-mcp",
+    "request_limit_fail_open": false
+  },
+  {
+    "id": "cb542a77abac4da1ad4df8ed3d8e5548",
+    "pattern": "gc2223.com/mcp*",
+    "script": "antigravity-stateless-mcp",
+    "request_limit_fail_open": false
+  }
+]

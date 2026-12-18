@@ -1,0 +1,138 @@
+[
+  {
+    "id": "c88022750d29482e9c5eb0537301a103",
+    "tag": "c88022750d29482e9c5eb0537301a103",
+    "name": "edge-node-ollama",
+    "matchers": [
+      {
+        "type": "literal",
+        "field": "to",
+        "value": "ollama@gc2223.com"
+      }
+    ],
+    "actions": [
+      {
+        "type": "worker",
+        "value": [
+          "flareworker"
+        ]
+      }
+    ],
+    "enabled": true,
+    "priority": 0,
+    "source": "api"
+  },
+  {
+    "id": "8e4bfb6b0e0d4995afb92d676a16dd60",
+    "tag": "8e4bfb6b0e0d4995afb92d676a16dd60",
+    "name": "edge-node-scp-mcp",
+    "matchers": [
+      {
+        "type": "literal",
+        "field": "to",
+        "value": "scp-mcp@gc2223.com"
+      }
+    ],
+    "actions": [
+      {
+        "type": "worker",
+        "value": [
+          "flareworker"
+        ]
+      }
+    ],
+    "enabled": true,
+    "priority": 0,
+    "source": "api"
+  },
+  {
+    "id": "aa51696840694146b03329114da43cc8",
+    "tag": "aa51696840694146b03329114da43cc8",
+    "name": "tenant-alias-guest",
+    "matchers": [
+      {
+        "type": "literal",
+        "field": "to",
+        "value": "guest@gc2223.com"
+      }
+    ],
+    "actions": [
+      {
+        "type": "worker",
+        "value": [
+          "flareworker"
+        ]
+      }
+    ],
+    "enabled": true,
+    "priority": 0,
+    "source": "api"
+  },
+  {
+    "id": "3eb624934d2d488aaadcc2aee62dae00",
+    "tag": "3eb624934d2d488aaadcc2aee62dae00",
+    "name": "tenant-alias-tantora",
+    "matchers": [
+      {
+        "type": "literal",
+        "field": "to",
+        "value": "tantora@gc2223.com"
+      }
+    ],
+    "actions": [
+      {
+        "type": "worker",
+        "value": [
+          "tantora-hub"
+        ]
+      }
+    ],
+    "enabled": true,
+    "priority": 0,
+    "source": "api"
+  },
+  {
+    "id": "c62db0581d9d413f838a3bf70847283e",
+    "tag": "c62db0581d9d413f838a3bf70847283e",
+    "name": "tenant-alias-alice",
+    "matchers": [
+      {
+        "type": "literal",
+        "field": "to",
+        "value": "alice@gc2223.com"
+      }
+    ],
+    "actions": [
+      {
+        "type": "worker",
+        "value": [
+          "flareworker"
+        ]
+      }
+    ],
+    "enabled": true,
+    "priority": 0,
+    "source": "api"
+  },
+  {
+    "id": "5eadef4bd0564eea92089ada11b4647c",
+    "tag": "5eadef4bd0564eea92089ada11b4647c",
+    "name": "Catch-all to flareworker",
+    "matchers": [
+      {
+        "type": "all"
+      }
+    ],
+    "actions": [
+      {
+        "type": "worker",
+        "value": [
+          "flareworker"
+        ]
+      }
+    ],
+    "enabled": true,
+    "priority": 2147483647,
+    "source": "api"
+  }
+]
