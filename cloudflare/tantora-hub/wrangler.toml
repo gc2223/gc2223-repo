@@ -3,12 +3,8 @@ main = "src/index.js"
 compatibility_date = "2025-06-01"
 workers_dev = false
 routes = [
-  { pattern = "tantora-hub.gc2223.com", custom_domain = true }
+  { pattern = "tantora.gc2223.com", custom_domain = true }
 ]
-
-[vars]
-# 1 にすると、DKIM が pass でないメールの登録を拒否する（まずログで確認してから）
-REQUIRE_DKIM = "0"
 
 [[rules]]
 type = "Text"
